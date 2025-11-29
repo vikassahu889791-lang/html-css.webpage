@@ -1,0 +1,51 @@
+<!doctype html>
+<div class="search-mock" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="#B7B7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#B7B7B7" stroke-width="2"/></svg>
+<input placeholder="Kya dhoondh rahe ho?" disabled />
+<div style="width:36px;height:36px;border-radius:8px;background:#f6f6f6;display:flex;align-items:center;justify-content:center">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1v11" stroke="#777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 11a6 6 0 0 1-12 0" stroke="#777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</div>
+
+
+<div class="actions">
+<button class="btn primary" id="continueBtn">Continue</button>
+<button class="btn ghost" id="signinBtn">Sign In</button>
+</div>
+
+
+<div class="loader" aria-hidden="true">
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+
+<small style="margin-top:14px;color:rgba(0,0,0,0.55);z-index:2">Demo — Amazon-like colors & simple smile arrow (original SVG).</small>
+</main>
+
+
+<section class="home" id="home">
+<h1>Welcome to A-Shop</h1>
+<p style="color:#444444;max-width:720px">Yeh demo home screen hai. Aap isme apne categories, deals, aur personalised feed add kar sakte hain.</p>
+</section>
+
+
+<script>
+const splash = document.getElementById('splash');
+const home = document.getElementById('home');
+const continueBtn = document.getElementById('continueBtn');
+const signinBtn = document.getElementById('signinBtn');
+
+
+const AUTO_HIDE_MS = 3000;
+let timeout = setTimeout(showHome, AUTO_HIDE_MS);
+
+
+continueBtn.addEventListener('click', () => { clearTimeout(timeout); showHome(); });
+signinBtn.addEventListener('click', () => { alert('Sign in flow demo — yahan apna auth integrate karein.'); });
+
+
+function showHome(){ splash.style.display = 'none'; home.classList.add('show'); }
+</script>
+</body>
